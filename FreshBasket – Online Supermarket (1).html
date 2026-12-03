@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FreshBasket – Online Supermarket</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f2f6f0;--card:#fff;--tx:#12261f;--mut:#5b6e64;--br:#dde7de;--pri:#17603f;--pri2:#e3f1e8;--tag:#f4b61f;--tagtx:#2b2105;--red:#c93a27;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#162620;--tx:#e6f0e9;--mut:#9db3a5;--br:#27392f;--pri:#4fc084;--pri2:#1c3328;--tag:#f4b61f;--tagtx:#2b2105;--red:#ff7a66;--on:#08170f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a15;--card:#162620;--tx:#e6f0e9;--mut:#9db3a5;--br:#27392f;--pri:#4fc084;--pri2:#1c3328;--red:#ff7a66;--on:#08170f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 "DM Sans",system-ui,sans-serif;padding-bottom:70px}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--pri);color:var(--on);font-weight:700}
+button.ghost{background:var(--pri2);color:var(--pri)}button:disabled{opacity:.45;cursor:not-allowed}button.sm{padding:6px 10px;font-size:13px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--br);border-radius:10px;background:var(--card);color:var(--tx);width:100%}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--br)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 0}
+.logo{font:800 20px "Bricolage Grotesque",sans-serif;color:var(--pri);white-space:nowrap}
+.search{flex:1}
+nav.d{display:none;gap:4px}nav.d a{padding:8px 12px;border-radius:8px;color:var(--tx);text-decoration:none;font-weight:700}nav.d a.on{background:var(--pri2);color:var(--pri)}
+.chip{background:var(--pri2);color:var(--pri);border-radius:99px;padding:6px 12px;font-weight:700;white-space:nowrap;cursor:pointer}
+nav.m{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;background:var(--card);border-top:1px solid var(--br);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.m a{flex:1;text-align:center;padding:9px 0 7px;font-size:12px;color:var(--mut);text-decoration:none;font-weight:700}nav.m a.on{color:var(--pri)}nav.m b{display:block;font-size:20px}
+@media(min-width:760px){nav.m{display:none}nav.d{display:flex}body{padding-bottom:30px}}
+.hero{display:grid;gap:18px;padding:22px 0;align-items:center}
+.hero h1{font-size:clamp(28px,6vw,46px);font-weight:800;max-width:14ch}
+.hero p{color:var(--mut);max-width:44ch;margin:10px 0 14px}
+.tag{background:var(--tag);color:var(--tagtx);border-radius:14px 14px 14px 4px;padding:18px 20px;transform:rotate(-2deg);max-width:300px;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--tag)}
+.tag b{font:800 38px "Bricolage Grotesque",sans-serif;display:block;line-height:1}.tag small{font-size:13px}
+@media(min-width:760px){.hero{grid-template-columns:1.4fr 1fr}}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.cats button{background:var(--card);color:var(--tx);border:1px solid var(--br);white-space:nowrap}.cats button.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:900px){.grid{grid-template-columns:repeat(5,1fr)}}
+.p{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.p .e{font-size:44px;text-align:center;background:var(--pri2);border-radius:10px;padding:8px 0}.p h3{font-size:15px}.p small{color:var(--mut)}
+.pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}.pr b{font-size:17px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:4px 11px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--br)}.row:last-child{border:0}
+.cols{display:grid;gap:12px}@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.stat{font:800 28px "Bricolage Grotesque",sans-serif}.mut{color:var(--mut)}.ok{color:var(--pri)}.bad{color:var(--red)}
+.ov{position:fixed;inset:0;background:#0007;z-index:50;display:none;align-items:flex-end;justify-content:center}.ov.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:18px}}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:99px;z-index:60;display:none;max-width:90%}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--br);text-align:left}
+.demo{background:var(--pri2);color:var(--pri);font-size:13px;text-align:center;padding:6px}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="demo">Demo storefront. Orders, OTPs and payments are simulated and stay in this browser.</div>
+<header><div class="wrap"><div class="top">
+<span class="logo">FreshBasket</span>
+<input class="search" id="q" placeholder="Search rice, milk, soap…" oninput="renderShop()" aria-label="Search products">
+<span class="chip" id="wchip" onclick="go('wallet')">₹0</span>
+<nav class="d" id="dnav"></nav>
+</div></div></header>
+<main class="wrap" id="main"></main>
+<nav class="m" id="mnav"></nav>
+<div class="ov" id="ov" onclick="if(event.target==this)closeOv()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const P=[["Tomatoes","🍅","Fruits & veg",32,"500 g",0],["Bananas","🍌","Fruits & veg",58,"1 dozen",0],["Spinach","🥬","Fruits & veg",24,"250 g",0],["Apples","🍎","Fruits & veg",180,"1 kg",0],
+["Toned milk","🥛","Dairy",30,"500 ml",0],["Paneer","🧀","Dairy",95,"200 g",5],["Curd","🥣","Dairy",45,"400 g",0],["Eggs","🥚","Dairy",84,"12 pcs",0],
+["Sandwich bread","🍞","Bakery",45,"400 g",5],["Butter croissant","🥐","Bakery",60,"2 pcs",18],
+["Basmati rice","🌾","Staples",620,"5 kg",5],["Toor dal","🫘","Staples",160,"1 kg",5],["Atta","🌽","Staples",290,"5 kg",0],["Sunflower oil","🛢️","Staples",165,"1 L",5],
+["Potato chips","🥔","Snacks",20,"52 g",12],["Biscuits","🍪","Snacks",35,"150 g",18],["Roasted almonds","🥜","Snacks",240,"200 g",12],
+["Masala tea","🍵","Beverages",140,"250 g",5],["Orange juice","🧃","Beverages",110,"1 L",12],["Cold coffee","☕","Beverages",70,"200 ml",12],
+["Bath soap","🧼","Personal care",130,"4 pcs",18],["Toothpaste","🪥","Personal care",95,"150 g",18],["Shampoo","🧴","Personal care",210,"340 ml",18]];
+const CATS=["All",...new Set(P.map(p=>p[2]))],RATES=[5,3,2,1,1];
+let S={user:null,wallet:0,pend:0,ledger:[],cart:{},pcart:{},comm:[],orders:[],bonus:false,aff:null,ws:"active",cat:"All",view:"shop"};
+try{const s=localStorage.getItem("fb1");if(s)S={...S,...JSON.parse(s)}}catch(e){}
+const save=()=>{try{localStorage.setItem("fb1",JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i),f=n=>"₹"+(Math.round(n*100)/100).toLocaleString("en-IN");
+const NAV=[["shop","🛒","Shop"],["pos","🧾","Counter"],["aff","🤝","Affiliate"],["wallet","👛","Wallet"],["cart","🧺","Cart"]];const MIN=1000,CT=()=>S.view=="pos"?S.pcart:S.cart;
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
+function go(v){if(v=="cart")return openCart();S.view=v;location.hash=v;draw()}
+function openOv(h){$("sheet").innerHTML=h;$("ov").classList.add("show")}function closeOv(){$("ov").classList.remove("show")}
+function led(t,a,n){S.ledger.unshift({d:new Date().toLocaleString("en-IN"),t,a,n});S.wallet+=a;save()}
+function draw(){const c=Object.values(CT()).reduce((a,b)=>a+b,0);
+$("wchip").textContent="👛 "+f(S.wallet);
+const nav=(cls)=>NAV.map(n=>`<a href="#" class="${S.view==n[0]?"on":""}" onclick="go('${n[0]}');return false">${cls?`<b>${n[1]}</b>`:""}${n[2]}${n[0]=="cart"&&c?" ("+c+")":""}</a>`).join("");
+$("dnav").innerHTML=nav(0);$("mnav").innerHTML=nav(1);
+$("main").innerHTML=S.view=="shop"?shop():S.view=="pos"?posv():S.view=="aff"?aff():wal();
+if(S.view=="shop"||S.view=="pos")renderShop();window.scrollTo(0,0)}
+function shop(){return `<section class="hero"><div><h1>Fresh groceries at your door, free.</h1><p>Home delivery is free on orders of ₹1,000 or more, confirmed with a one-time code when it reaches you. Smaller bills are welcome at the store counter.</p><button onclick="document.getElementById('q').focus()">Start shopping</button></div>
+<div class="tag"><small>New here?</small><b>₹100 back</b><small>in your wallet after your first delivery. Spend it in store.</small></div></section>
+<div class="cats" id="cats"></div><div class="grid" id="grid"></div>`}
+function renderShop(){const q=($("q").value||"").toLowerCase();if(S.view!="shop"&&S.view!="pos"){S.view="shop";return draw()}
+$("cats").innerHTML=CATS.map(c=>`<button class="${S.cat==c?"on":""}" onclick="S.cat='${c.replace(/'/g,"")}';renderShop()">${c}</button>`).join("");
+const L=P.map((p,i)=>[p,i]).filter(([p])=>(S.cat=="All"||p[2]==S.cat)&&p[0].toLowerCase().includes(q));
+$("grid").innerHTML=L.length?L.map(([p,i])=>`<div class="p"><div class="e">${p[1]}</div><h3>${p[0]}</h3><small>${p[4]} · GST ${p[5]}% incl.</small><div class="pr"><b>${f(p[3])}</b>${CT()[i]?`<div class="qty"><button class="sm ghost" onclick="chg(${i},-1)" aria-label="Remove one">−</button><b>${CT()[i]}</b><button class="sm" onclick="chg(${i},1)" aria-label="Add one">+</button></div>`:`<button class="sm" onclick="chg(${i},1)">Add</button>`}</div></div>`).join(""):`<p class="mut">No products match “${q}”. Try another word or pick a category.</p>`}
+function chg(i,d){const C=CT();C[i]=(C[i]||0)+d;if(C[i]<=0)delete C[i];save();if(S.view=="shop"||S.view=="pos")renderShop();draw2()}
+function draw2(){const c=Object.values(CT()).reduce((a,b)=>a+b,0);document.querySelectorAll("nav a").forEach(a=>{if(a.textContent.includes("Cart"))a.innerHTML=(a.querySelector("b")?a.querySelector("b").outerHTML:"")+"Cart"+(c?" ("+c+")":"")})}
+function tot(use){const C=CT(),ids=Object.keys(C);const sub=ids.reduce((a,i)=>a+P[i][3]*C[i],0),gst=ids.reduce((a,i)=>a+P[i][3]*C[i]*P[i][5]/(100+P[i][5]),0);
+const w=use&&S.ws=="active"?Math.min(S.wallet,sub):0;return{sub,gst,w,pay:sub-w}}
+function openCart(){if(S.view=="pos")return openPos();const ids=Object.keys(S.cart);if(!ids.length)return openOv(`<h2>Your basket is empty</h2><p class="mut">Add a few items from the shop to see your bill here.</p><button onclick="closeOv();go('shop')">Browse products</button>`);
+const use=$("uw")?$("uw").checked:true,t=tot(use);
+openOv(`<h2>Your basket</h2>${ids.map(i=>`<div class="row"><span>${P[i][1]} ${P[i][0]} × ${S.cart[i]}</span><b>${f(P[i][3]*S.cart[i])}</b></div>`).join("")}
+<div class="card" style="margin-top:12px"><div class="row"><span>Bill (GST ${f(t.gst)} included)</span><b>${f(t.sub)}</b></div><div class="row"><span>Home delivery</span><b class="ok">Free</b></div>${t.sub<MIN?`<p class="bad" style="margin:8px 0">Add ${f(MIN-t.sub)} more to reach the ${f(MIN)} minimum for home delivery. Smaller bills can be paid at our store counter.</p>`:""}
+<label class="row"><span>Use wallet (${f(S.wallet)}${S.ws!="active"?", "+S.ws:""})</span><input type="checkbox" id="uw" ${use?"checked":""} ${S.ws!="active"||!S.wallet?"disabled":""} style="width:auto" onchange="openCart()"></label>
+${t.w?`<div class="row"><span>Wallet applied</span><b>−${f(t.w)}</b></div>`:""}<div class="row"><span>Pay at doorstep (cash or UPI)</span><b>${f(t.pay)}</b></div></div>
+<input id="rc" placeholder="Referral code (optional), e.g. FB1001" value="${S.user&&S.user.ref||S.refCode||""}" ${S.user&&S.user.ref?"readonly":""} style="margin:10px 0"><button style="width:100%" ${t.sub<MIN?"disabled":""} onclick="place()">Place order</button><p class="mut" style="font-size:13px">You’ll get a delivery code by SMS. Share it with the delivery person only when you receive your order.</p>`)}
+function place(){const re=$("rc");if(re){const v=re.value.trim().toUpperCase();if(v&&!/^FB\d{4}$/.test(v))return toast("Referral codes look like FB1001");window._rc=v}window._use=$("uw")?$("uw").checked:window._use!==false;if(!S.user)return login(place);const t=tot(window._use);if(t.sub<MIN)return toast("Home delivery needs a bill of "+f(MIN)+" or more");
+const o={id:"FB"+(1000+S.orders.length+1),items:Object.keys(S.cart).map(i=>P[i][0]+" × "+S.cart[i]).join(", "),amt:t.sub,pay:t.pay,otp:String(1000+Math.floor(Math.random()*9000)),st:"Out for delivery",first:!S.orders.some(x=>x.st=="Delivered"),gst:t.gst,ref:bindRef(window._rc),type:"Home delivery"};
+if(t.w)led("Order "+o.id,-t.w,"Wallet used");S.orders.unshift(o);S.cart={};S.lastUse=Date.now();save();draw();
+openOv(`<h2>Order ${o.id} placed</h2><p>Your delivery code is <b style="font-size:24px">${o.otp}</b>. In real use it arrives by SMS. Give it to the delivery person only at your door. Without it, the order is not marked delivered.</p><button onclick="closeOv();go('wallet')">Track order</button>`)}
+function login(cb){window._cb=cb;openOv(`<h2>Log in with your mobile</h2><p class="mut">We’ll send a 6-digit code.</p><input id="mob" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"><p></p><button style="width:100%" onclick="sendOtp()">Send code</button>`)}
+function sendOtp(){const m=$("mob").value.trim();if(!/^[6-9]\d{9}$/.test(m))return toast("Enter a valid 10-digit mobile number");window._m=m;
+openOv(`<h2>Enter the code</h2><p class="mut">Sent to ${m}. Demo code: <b>123456</b>. Valid for 5 minutes, 3 attempts.</p><input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"><p></p><button style="width:100%" onclick="verify()">Verify and continue</button>`)}
+function verify(){if($("otp").value!="123456")return toast("Wrong code. Try 123456 in this demo.");S.user={m:window._m};S.lastUse=S.lastUse||Date.now();save();closeOv();toast("Logged in");draw();if(window._cb){const c=window._cb;window._cb=null;c()}}
+function deliver(id){const o=S.orders.find(x=>x.id==id);openOv(`<h2>Delivery person view</h2><p class="mut">Order ${id}. Enter the customer’s code, or cancel with a reason.</p><input id="dotp" inputmode="numeric" maxlength="4" placeholder="4-digit code"><p></p><button style="width:100%" onclick="doDel('${id}')">Confirm delivery</button><p></p><select id="why"><option>No code from customer</option><option>Wrong delivery address</option><option>Customer not responding</option><option>Customer refused order</option></select><p></p><button class="ghost" style="width:100%" onclick="cancelDel('${id}')">Cancel delivery with this reason</button>`)}
+function doDel(id){const o=S.orders.find(x=>x.id==id);if($("dotp").value!=o.otp)return toast("Wrong code. Order stays undelivered.");o.st="Delivered";o.at=Date.now();addComm(o);
+if(o.first&&!S.bonus){S.bonus=true;led("Introduction bonus",100,"After first delivery")}save();closeOv();toast("Delivered");draw()}
+function cancelDel(id){const o=S.orders.find(x=>x.id==id);o.st="Cancelled: "+$("why").value;save();closeOv();draw()}
+function wal(){const A=S.aff;const exp=S.ws=="expired";
+return `<h2 style="margin:18px 0 10px">Wallet and orders</h2><div class="cols"><div class="card"><div class="mut">Wallet balance</div><div class="stat">${f(S.wallet)}</div>
+<p class="mut" style="margin:4px 0">Status: <b class="${S.ws=="active"?"ok":"bad"}">${{active:"Active",frozen:"Frozen, unused for 1 month",requested:"Release requested, awaiting admin",expired:"Expired, unused for 3 months"}[S.ws]}</b>. Pending earnings: ${f(S.pend)}</p>
+<p class="mut" style="font-size:13px">Store credit only. No withdrawal. Frozen after 1 month without use; admin approval releases it. Set to zero after 3 months, with a full record kept.</p>
+${S.ws=="frozen"?`<button onclick="S.ws='requested';save();draw()">Request release</button>`:""}${S.ws=="requested"?`<button class="ghost" onclick="S.ws='active';S.lastUse=Date.now();led('Admin released frozen balance',0,'Approved');draw()">Admin approves (demo)</button>`:""}
+<details style="margin-top:10px"><summary class="mut">Demo controls</summary><p><button class="sm ghost" onclick="S.ws='frozen';save();draw()">Simulate 31 idle days</button> <button class="sm ghost" onclick="expire()">Simulate 3 idle months</button> <button class="sm ghost" onclick="S.pend>0&&led('Commission available',S.pend,'Return window over');S.pend=0;save();draw()">Skip 48-hour return window</button></p></details></div>
+<div class="card"><h3>My orders</h3>${S.orders.length?S.orders.map(o=>`<div class="row"><span><b>${o.id}</b> · ${f(o.amt)}<br><small class="mut">${o.items}</small><br><small>${o.st}</small></span>${o.st=="Out for delivery"?`<button class="sm" onclick="deliver('${o.id}')">Delivery view</button>`:""}</div>`).join(""):`<p class="mut">No orders yet. Your first delivered order earns ₹100.</p>`}</div></div>
+<div class="card"><h3>Referral commission calculation</h3>${(S.comm||[]).length?S.comm.slice(0,4).map(c=>`<p style="margin:6px 0"><b>${c.id}</b> with code ${c.ref}. Net bill ${f(c.base)}, excluding GST.${c.own?" This is your own code: you earn nothing on your own order, and your upline does.":""}<br><small class="mut">${c.rows.map(r=>"L"+r[0]+" "+r[1]+"% = "+f(r[2])).join("; ")}</small></p>`).join(""):`<p class="mut">Orders placed with a referral code show here, with the commission split across 5 levels.</p>`}<p class="mut" style="font-size:13px">Commission stays pending for 48 hours, then moves to each referrer’s wallet.</p></div><div class="card"><h3>Wallet history</h3>${S.ledger.length?S.ledger.map(l=>`<div class="row"><span>${l.t}<br><small class="mut">${l.d} · ${l.n}</small></span><b class="${l.a<0?"bad":"ok"}">${l.a<0?"−":"+"}${f(Math.abs(l.a))}</b></div>`).join(""):`<p class="mut">Nothing here yet.</p>`}</div>`}
+function expire(){const a=S.wallet;S.ledger.unshift({d:new Date().toLocaleString("en-IN"),t:"Balance expired",a:-a,n:"Unused for 3 months. Record kept."});S.wallet=0;S.ws="expired";save();draw()}
+function aff(){if(!S.user)return `<div class="card" style="margin-top:18px"><h2>Earn store credit by sharing FreshBasket</h2><p class="mut">Log in with your mobile and a sponsor code to join. Commission on real purchases, up to 5 levels, paid to your wallet for shopping here. No joining fee.</p><button onclick="login(()=>go('aff'))">Log in to join</button></div>`;
+if(!S.aff)return `<div class="card" style="margin-top:18px"><h2>Join the affiliate program</h2><p class="mut">Self sign-up only. A sponsor code places you in the team tree.</p><input id="sp" placeholder="Sponsor code, e.g. FB1001" value="FB1001"><p></p><button onclick="S.aff={code:'FB'+S.user.m.slice(-4),sp:$('sp').value||'FB1001',team:[0,0,0,0,0]};save();draw()">Join now</button></div>`;
+return `<h2 style="margin:18px 0 10px">Affiliate dashboard</h2><div class="cols"><div class="card"><div class="mut">Your referral code</div><div class="stat">${S.aff.code}</div><p class="mut">Link: freshbasket.example/?ref=${S.aff.code}<br>Sponsor: ${S.aff.sp}</p>
+<div class="row"><span>Pending (48-hour return window)</span><b>${f(S.pend)}</b></div><div class="row"><span>In wallet</span><b>${f(S.wallet)}</b></div><p class="mut" style="font-size:13px">Earnings are credited to your wallet and spent only at FreshBasket. Your own orders are normal customer orders, and the owner sets whether they earn commission.</p></div>
+<div class="card"><h3>Commission by level</h3><p class="mut" style="font-size:13px">Rates shown are examples. The store owner sets them per product and category in admin.</p><div class="scroll"><table><tr><th>Level</th><th>Rate</th><th>Team</th><th></th></tr>${RATES.map((r,i)=>`<tr><td>L${i+1}</td><td>${r}%</td><td>${S.aff.team[i]}</td><td><button class="sm ghost" onclick="sim(${i})">Simulate ₹1,000 order</button></td></tr>`).join("")}</table></div></div></div>`}
+function sim(i){const c=1000*RATES[i]/100;S.aff.team[i]=Math.max(S.aff.team[i],1);S.pend+=c;save();draw();toast("Pending "+f(c)+". It moves to your wallet after 48 hours.")}
+function bindRef(c){if(S.user.ref)return S.user.ref;if(c)S.user.ref=c;return c||""}
+function addComm(o){if(!o.ref)return;const base=o.amt-(o.gst||0);S.comm.unshift({id:o.id,ref:o.ref,base,own:!!(S.aff&&S.aff.code==o.ref),rows:RATES.map((r,i)=>[i+1,r,Math.round(base*r)/100])});save()}
+function posv(){const c=Object.values(S.pcart).reduce((a,b)=>a+b,0);return `<div class="card" style="margin-top:14px"><h2>Walk-in counter</h2><p class="mut">For customers in the store. No minimum bill, no delivery and no delivery code. Staff login is required in the live system.</p><button onclick="openPos()">Bill basket${c?" ("+c+" items)":""}</button></div><div class="cats" id="cats"></div><div class="grid" id="grid"></div>`}
+function openPos(){const ids=Object.keys(S.pcart);if(!ids.length)return toast("Add items to the bill first");const pm=$("pm")?$("pm").value:"",rc=$("prc")?$("prc").value.replace(/[^A-Za-z0-9]/g,""):"",use=$("puw")?$("puw").checked:false;const link=!!(S.user&&pm==S.user.m&&S.wallet>0&&S.ws=="active");const t=tot(use&&link);
+openOv(`<h2>Counter bill</h2>${ids.map(i=>`<div class="row"><span>${P[i][1]} ${P[i][0]} × ${S.pcart[i]}</span><b>${f(P[i][3]*S.pcart[i])}</b></div>`).join("")}<div class="card" style="margin-top:12px"><div class="row"><span>Bill (GST ${f(t.gst)} included)</span><b>${f(t.sub)}</b></div><div class="row"><span>Minimum bill</span><b class="ok">None for walk-ins</b></div>${link?`<label class="row"><span>Use wallet (${f(S.wallet)})</span><input type="checkbox" id="puw" ${use?"checked":""} style="width:auto" onchange="openPos()"></label>`:""}<div class="row"><span>Collect at counter</span><b>${f(t.pay)}</b></div></div><input id="pm" inputmode="numeric" maxlength="10" placeholder="Customer mobile (optional)" value="${pm}" onchange="openPos()"><p></p><input id="prc" placeholder="Referral code (optional)" value="${rc}"><p></p><select id="pay"><option>Cash</option><option>UPI</option><option>Card</option></select><p></p><button style="width:100%" onclick="payPos()">Complete sale</button>`)}
+function payPos(){const pm=$("pm").value.trim(),rc=$("prc").value.trim().toUpperCase();if(pm&&!/^[6-9]\d{9}$/.test(pm))return toast("Enter a valid 10-digit mobile number, or leave it empty");if(rc&&!/^FB\d{4}$/.test(rc))return toast("Referral codes look like FB1001");const link=!!(S.user&&pm==S.user.m),use=$("puw")&&$("puw").checked,t=tot(use&&link);const mode=$("pay").value;const o={id:"CS"+(5000+S.orders.length+1),items:Object.keys(S.pcart).map(i=>P[i][0]+" × "+S.pcart[i]).join(", "),amt:t.sub,gst:t.gst,pay:t.pay,st:"Paid at counter by "+mode,ref:rc,type:"Counter sale"};if(t.w){led("Counter bill "+o.id,-t.w,"Wallet used");S.lastUse=Date.now()}if(link&&!S.bonus&&!S.orders.some(x=>x.st=="Delivered"||x.type=="Counter sale")){S.bonus=true;led("Introduction bonus",100,"After first purchase")}S.orders.unshift(o);addComm(o);S.pcart={};save();draw();openOv(`<h2>Sale complete: ${o.id}</h2><p>${f(t.pay)} collected by ${mode.toLowerCase()}. GST included: ${f(t.gst)}.${rc?" Referral code "+rc+" recorded. Commission is pending for 48 hours.":""}</p><button onclick="closeOv()">Start next bill</button>`)}
+try{const r=new URLSearchParams(location.search).get("ref");if(r&&/^FB\d{4}$/i.test(r))S.refCode=r.toUpperCase()}catch(e){}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["shop","pos","aff","wallet"].includes(h)&&h!=S.view){S.view=h;draw()}});
+const h0=location.hash.slice(1);if(["shop","pos","aff","wallet"].includes(h0))S.view=h0;
+try{if(S.lastUse&&S.wallet>0&&S.ws=="active"){const d=(Date.now()-S.lastUse)/864e5;if(d>90)expire();else if(d>30)S.ws="frozen"}}catch(e){}
+draw();
+</script></body></html>
