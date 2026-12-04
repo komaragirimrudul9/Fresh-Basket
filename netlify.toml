@@ -1,0 +1,7 @@
+# FreshBasket is a plain static HTML site: no framework, no package manager,
+# no dependencies. The build step only copies the two pages into a clean
+# publish folder so the storefront is served at "/" (the repo has no
+# index.html) and repo-only files (SQL schema, notes) are not published.
+[build]
+  command = "rm -rf dist && mkdir -p dist && cp 'FreshBasket – Online Supermarket (1).html' dist/index.html && cp freshbasket-admin-1.html dist/admin.html"
+  publish = "dist"
